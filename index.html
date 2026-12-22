@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NiT Front Page — Lab Cover Sheet Generator</title>
+  <meta name="description" content="Create exact R23 lab cover page PDFs for all Narula Institute of Technology B.Tech departments and semesters." />
+  <meta property="og:title" content="NiT Front Page — Lab Cover Sheet Generator" />
+  <meta property="og:description" content="Instant R23 lab cover page PDFs for all NiT B.Tech departments (Sem 1–8)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nit-frontpage.vercel.app" />
+  <meta name="theme-color" content="#2557A7" />
+  <link rel="icon" type="image/jpeg" href="assets/nit-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Bodoni:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <div class="brand-mark-wrap">
+        <img src="assets/nit-logo.jpg" alt="NiT" class="topbar-logo" />
+      </div>
+      <div class="topbar-brand">
+        <span class="topbar-title">Cover Sheet</span>
+        <span class="topbar-sep" aria-hidden="true"></span>
+        <span class="topbar-meta" id="topbarMeta">B.Tech &middot; R23</span>
+      </div>
+    </div>
+
+    <div class="mobile-switch" role="tablist" aria-label="View mode">
+      <button type="button" class="mobile-tab is-active" data-view="form" role="tab" aria-selected="true">Details</button>
+      <button type="button" class="mobile-tab" data-view="preview" role="tab" aria-selected="false">Preview</button>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" id="btnReset" class="btn btn-ghost" title="Clear entered details">
+        Clear
+      </button>
+      <button type="button" id="btnDownloadTop" class="btn btn-primary" title="Download PDF (Ctrl+S)">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12" />
+          <path d="m7 10 5 5 5-5" />
+          <path d="M5 21h14" />
+        </svg>
+        <span>Download PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace" data-active-view="form">
+    <!-- Left Editorial Inspector -->
+    <aside class="inspector" aria-label="Cover page details">
+      <form id="coverForm" class="inspector-scroll" novalidate>
+        <!-- 01 Course -->
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title"><span class="section-num">01</span>Course</h2>
+          </div>
+
+          <div class="field-stack">
+            <div class="field">
+              <label for="departmentSelect" class="field-label">Department <span class="req" aria-hidden="true">*</span></label>
+              <div class="dept-group" id="deptGroup">
+                <select id="departmentSelect" class="select dept-select" aria-label="Select your Department" required>
+                  <option value="" selected>Select your Department</option>
+                  <optgroup label="Engineering">
+                    <option value="CSE">Computer Science &amp; Engineering</option>
+                    <option value="ECE">Electronics &amp; Communication Engineering</option>
+                    <option value="IT">Information Technology</option>
+                    <option value="EE">Electrical Engineering</option>
+                    <option value="CE">Civil Engineering</option>
+                    <option value="ME">Mechanical Engineering</option>
+                    <option value="ECS">Electronics &amp; Computer Science</option>
+                    <option value="CST">Computer Science &amp; Technology</option>
+                    <option value="CSBS">Computer Science &amp; Business Systems</option>
+                  </optgroup>
+                  <optgroup label="Specialisations">
+                    <option value="AIML">Computer Science &amp; Engineering (Artificial Intelligence &amp; Machine Learning)</option>
+                    <option value="DS">Data Science</option>
+                  </optgroup>
+                </select>
+                <input
+                  type="text"
+                  id="department"
+                  name="department"
+                  class="dept-code"
+                  value=""
+                  maxlength="20"
+                  placeholder="—"
+                  aria-label="Department label printed on cover page"
+                  title="Printed on the cover page after DEPARTMENT:"
+                />
+              </div>
+              <p class="field-error" id="deptError" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="semester" class="field-label">Semester <span class="req" aria-hidden="true">*</span></label>
+              <select id="semester" name="semester" class="select" aria-label="Select your Semester" required>
+                <option value="" selected>Select your Semester</option>
+                <option value="1">1st Semester (1st Year)</option>
+                <option value="2">2nd Semester (1st Year)</option>
+                <option value="3">3rd Semester (2nd Year)</option>
+                <option value="4">4th Semester (2nd Year)</option>
+                <option value="5">5th Semester (3rd Year)</option>
+                <option value="6">6th Semester (3rd Year)</option>
+                <option value="7">7th Semester (4th Year)</option>
+                <option value="8">8th Semester (4th Year)</option>
+              </select>
+              <p class="field-error" id="semesterError" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="subjectSelect" class="field-label">Subject &amp; Paper Code <span class="req" aria-hidden="true">*</span></label>
+              <select id="subjectSelect" name="subjectSelect" class="select" aria-label="Select lab subject" disabled>
+                <option value="">Select department &amp; semester</option>
+              </select>
+              <p class="field-error" id="subjectError" role="alert" hidden></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 Student Details -->
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title"><span class="section-num">02</span>Student Details</h2>
+            <span class="section-status" id="saveIndicator" aria-live="polite">Saved locally</span>
+          </div>
+
+          <div class="field-grid">
+            <div class="field field-full">
+              <label for="studentName" class="field-label">Full Name <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="studentName"
+                name="studentName"
+                class="input"
+                placeholder="Type your Full Name"
+                autocomplete="name"
+                spellcheck="false"
+                required
+              />
+              <p class="field-error" id="nameError" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="section" class="field-label">Section <span class="req" aria-hidden="true">*</span></label>
+              <select id="section" name="section" class="select" aria-label="Select section" required>
+                <option value="">Select section</option>
+                <option value="X">X</option>
+                <option value="Y">Y</option>
+              </select>
+              <p class="field-error" id="sectionError" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="rollNumber" class="field-label">Roll Number <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="rollNumber"
+                name="rollNumber"
+                class="input input-mono"
+                placeholder="Type your Roll Number"
+                maxlength="20"
+                inputmode="text"
+                required
+              />
+              <p class="field-error" id="rollError" role="alert" hidden></p>
+            </div>
+
+            <div class="field field-full">
+              <span class="field-label">Batch / Year</span>
+              <div class="readonly-field" id="academicYearDisplay" aria-label="Batch / Year: 2024-2028">
+                <span>2024-2028</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 Export -->
+        <section class="section section-export">
+          <div class="section-head">
+            <h2 class="section-title"><span class="section-num">03</span>Export</h2>
+            <span class="section-status" id="readyIndicator">A4 &middot; 210 &times; 297 mm</span>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="fileNameInput" class="field-label">File Name</label>
+              <button type="button" class="link-btn" id="btnAutoName" hidden>Reset name</button>
+            </div>
+            <div class="filename-box">
+              <input
+                type="text"
+                id="fileNameInput"
+                class="filename-input"
+                spellcheck="false"
+                aria-label="PDF file name"
+              />
+              <span class="filename-ext">.pdf</span>
+            </div>
+          </div>
+
+          <button type="submit" id="btnGenerate" class="btn btn-primary btn-block btn-lg">
+            <svg class="btn-icon" id="btnGenerateIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 21h14" />
+            </svg>
+            <span id="btnGenerateLabel">Save &amp; Download PDF</span>
+          </button>
+
+          <div class="secondary-actions">
+            <button type="button" id="btnDownloadAll" class="btn btn-secondary btn-block" disabled>
+              All Labs (PDF)
+            </button>
+          </div>
+
+          <p class="colophon">
+            Official R23 course codes &middot; Narula Institute of Technology
+          </p>
+        </section>
+      </form>
+    </aside>
+
+    <!-- Right Architectural Drafting Surface -->
+    <section class="canvas-pane" aria-label="Live cover page preview">
+      <div class="canvas-scroll" id="canvasScroll">
+        <div class="sheet-stage" id="sheetStage">
+          <!-- Exact A4 Cover Page Sheet (UNCHANGED — mirrors sample PDFs 1:1) -->
+          <article class="a4-sheet" id="a4Sheet" aria-label="Narula Institute of Technology Lab Cover Page">
+            <svg class="corner-triangle" viewBox="0 0 189 186" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="0,0 188.15,0 0,185.25" fill="#2E5496" stroke="#172C51" stroke-width="1" />
+            </svg>
+
+            <div class="sheet-border">
+              <div class="sheet-inner">
+                <div class="sheet-logo-wrap">
+                  <img src="assets/nit-logo.jpg" alt="Narula Institute of Technology Logo" class="sheet-logo" />
+                </div>
+
+                <header class="sheet-header">
+                  <h1 class="sheet-college">NARULA INSTITUTE OF TECHNOLOGY</h1>
+                  <p class="sheet-address">81, Nilgaunj Road, Jagarata Pally, Deshpriya Nagar, Agarpara, Kolkata, West Bengal 700109</p>
+                  <div class="sheet-rule" aria-hidden="true"></div>
+                </header>
+
+                <div class="sheet-subject-block">
+                  <p class="sheet-subject is-placeholder" id="prevSubject">XX LAB</p>
+                  <p class="sheet-code is-placeholder" id="prevCode">PAPER CODE: CTXXX</p>
+                </div>
+
+                <div class="sheet-details">
+                  <div class="detail-line detail-name">
+                    <span class="detail-inner" id="prevNameLine">NAME: <span id="prevName" class="is-placeholder">XXXX XXXXXXX</span></span>
+                  </div>
+                  <div class="detail-line detail-dept">
+                    <span class="detail-inner" id="prevDeptLine">DEPARTMENT: <span id="prevDept" class="is-placeholder">XXX</span></span>
+                  </div>
+                  <div class="detail-line detail-section">
+                    <span class="detail-inner">SECTION: (<span id="prevSection" class="is-placeholder">X</span>)</span>
+                  </div>
+                  <div class="detail-line detail-roll">
+                    <span class="detail-inner">ROLL NUMBER: <span id="prevRoll" class="is-placeholder">XX</span></span>
+                  </div>
+                  <div class="detail-line detail-sem">
+                    <span class="detail-inner">SEMESTER: <span id="prevSemNum" class="is-placeholder">X</span><sup id="prevSemSup" class="is-placeholder">TH</sup></span>
+                  </div>
+                  <div class="detail-line detail-year">
+                    <span class="detail-inner">YEAR: <span id="prevYear">2024-2028</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Quiet Floating Zoom Bar -->
+      <div class="canvas-bar" aria-label="Preview zoom controls">
+        <button type="button" id="zoomOut" class="zoom-btn" title="Zoom out" aria-label="Zoom out">&minus;</button>
+        <span id="zoomLabel" class="zoom-readout">51%</span>
+        <button type="button" id="zoomIn" class="zoom-btn" title="Zoom in" aria-label="Zoom in">+</button>
+        <span class="canvas-bar-sep" aria-hidden="true"></span>
+        <button type="button" id="zoomFit" class="zoom-fit" title="Fit sheet to window">Fit</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Subtle Floating Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="assets/nit-logo-data.js"></script>
+  <script src="assets/template-fonts.js"></script>
+  <script src="syllabus-data.js"></script>
+  <script src="pdf-generator.js"></script>
+  <script src="custom-select.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
